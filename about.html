@@ -23,6 +23,14 @@
   <!-- Google AdSense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9624180882102287"
      crossorigin="anonymous"></script>
+  <style>
+    .about-intro{display:flex;gap:clamp(1.4rem,4vw,2.6rem);align-items:center;flex-wrap:wrap;margin-bottom:2rem}
+    .about-photo{position:relative;flex:0 0 auto;width:clamp(150px,28vw,220px);aspect-ratio:1/1;border-radius:50%;overflow:hidden;background:var(--paper-2);border:1px solid var(--line);box-shadow:0 20px 40px -24px rgba(0,0,0,.25)}
+    .about-photo .initials{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(2.2rem,7vw,3.4rem);font-weight:700;color:var(--accent)}
+    .about-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .about-intro-text{flex:1 1 280px}
+    .about-intro-text p{margin-bottom:.6rem}
+  </style>
 </head>
 <body>
 <a href="#main-content" class="skip-link">Skip to content</a>
@@ -40,6 +48,21 @@
     <p class="lead">Who I am, what I do, and why I started writing here.</p>
   </header>
   <div class="page-body"><div class="prose narrow">
+    <!-- ============================================================
+         YOUR PHOTO
+         Upload your picture as  images/pukar.jpg  (square, about 600x600 px, under 200 KB).
+         Until the file exists, the initials "PK" are shown instead.
+    ============================================================ -->
+    <div class="about-intro">
+      <div class="about-photo">
+        <span class="initials" aria-hidden="true">PK</span>
+        <img src="/images/pukar.jpg" alt="Pukar Khatiwada, frontend developer from Ilam, Nepal" width="600" height="600" onerror="this.remove()" />
+      </div>
+      <div class="about-intro-text">
+        <p><strong>Pukar Khatiwada</strong></p>
+        <p>Frontend developer and blogger from Ilam, Nepal.</p>
+      </div>
+    </div>
     <h2>Who I am</h2>
     <p>I'm Pukar Khatiwada, a frontend web developer from Ilam in eastern Nepal. I build websites for small businesses and individuals using HTML, CSS and JavaScript, and I care a lot about sites that load fast and work on any device.</p>
     <p>Ilam is a calm place, surrounded by tea gardens and hills. It's a good environment for the kind of patient, detail-heavy work that frontend development involves.</p>
