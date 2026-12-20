@@ -147,3 +147,29 @@ footer{background:var(--paper-2);padding:2.5rem var(--pad-x) 1.6rem;border-top:1
 @media(max-width:58em){.nav-links{display:none}.hamburger{display:block}}
 @media(max-width:60em){.layout{grid-template-columns:1fr}.sidebar{position:static}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ---- Dark mode ----
+   1) follows the visitor's phone/computer setting automatically
+   2) the moon/sun button (added by main.js) lets them override it */
+@media (prefers-color-scheme: dark){
+:root:not([data-theme="light"]){--paper:#000;--paper-2:#1c1c1e;--card:#1c1c1e;--ink:#f5f5f7;--muted:#a1a1a6;--faint:#86868b;--accent:#2997ff;--accent-dk:#64b5ff;--moss:#30d158;--line:rgba(255,255,255,.14);--line-2:rgba(255,255,255,.08);color-scheme:dark}
+:root:not([data-theme="light"]) nav{background:rgba(0,0,0,.8)}
+:root:not([data-theme="light"]) nav.scrolled{box-shadow:0 2px 16px rgba(0,0,0,.5)}
+:root:not([data-theme="light"]) .article p{color:#d2d2d7}
+:root:not([data-theme="light"]) .form input,:root:not([data-theme="light"]) .form textarea{background:var(--card)}
+:root:not([data-theme="light"]) .btn-primary{background:#0071e3;border-color:#0071e3}
+:root:not([data-theme="light"]) .btn-primary:hover{background:#0a84ff;border-color:#0a84ff}
+:root:not([data-theme="light"]) .cookie{background:#2c2c2e}
+}
+:root[data-theme="dark"]{--paper:#000;--paper-2:#1c1c1e;--card:#1c1c1e;--ink:#f5f5f7;--muted:#a1a1a6;--faint:#86868b;--accent:#2997ff;--accent-dk:#64b5ff;--moss:#30d158;--line:rgba(255,255,255,.14);--line-2:rgba(255,255,255,.08);color-scheme:dark}
+:root[data-theme="dark"] nav{background:rgba(0,0,0,.8)}
+:root[data-theme="dark"] nav.scrolled{box-shadow:0 2px 16px rgba(0,0,0,.5)}
+:root[data-theme="dark"] .article p{color:#d2d2d7}
+:root[data-theme="dark"] .form input,:root[data-theme="dark"] .form textarea{background:var(--card)}
+:root[data-theme="dark"] .btn-primary{background:#0071e3;border-color:#0071e3}
+:root[data-theme="dark"] .btn-primary:hover{background:#0a84ff;border-color:#0a84ff}
+:root[data-theme="dark"] .cookie{background:#2c2c2e}
+.nav-right{display:flex;align-items:center;gap:clamp(1rem,2.2vw,1.8rem)}
+.theme-toggle{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:border-color .2s,color .2s}
+.theme-toggle:hover{color:var(--accent);border-color:var(--accent)}
+.theme-toggle svg{width:18px;height:18px}
