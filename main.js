@@ -50,6 +50,26 @@
     if(mq.addEventListener)mq.addEventListener('change',onSys);
   }
   paint();
+    /* ---- "Privacy and cookie settings" link (Google consent revocation) ---- */
+  function openPrivacy(e){
+    e.preventDefault();
+    if(window.googlefc&&typeof googlefc.showRevocationMessage==='function'){
+      googlefc.callbackQueue=googlefc.callbackQueue||[];
+      googlefc.callbackQueue.push(googlefc.showRevocationMessage);
+    }else if(location.pathname.indexOf('privacy-policy')===-1){
+      location.href='/privacy-policy.html#eea-consent';
+    }
+  }
+  var fl=document.querySelector('.footer-links');
+  if(fl){
+    var li=document.createElement('li'),la=document.createElement('a');
+    la.href='#';la.textContent='Privacy and cookie settings';la.setAttribute('data-privacy-settings','');
+    li.appendChild(la);fl.appendChild(li);
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target.closest&&e.target.closest('[data-privacy-settings]');
+    if(t)openPrivacy(e);
+  });
   var y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();
   var c=document.getElementById('cookie');
   try{if(c&&!localStorage.getItem('cookie-ok'))c.classList.add('show')}catch(e){}
