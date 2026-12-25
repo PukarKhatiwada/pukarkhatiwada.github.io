@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    .wa-widget {
+  color-scheme: light dark;
+  --wa-bg: light-dark(#ffffff, #161618);
+  --wa-surface: light-dark(#f5f5f7, #1f1f23);
+  --wa-border: light-dark(#d2d2d7, #323238);
+  --wa-text: light-dark(#1d1d1f, #f5f5f7);
+  --wa-muted: light-dark(#515154, #a1a1a6);
+  --wa-accent: light-dark(#15803d, #22c55e);
+  --wa-accent-ink: light-dark(#ffffff, #0b1f12);
+
+  max-width: 460px;
+  padding: 1.25rem;
+  border: 1px solid var(--wa-border);
+  border-radius: 14px;
+  background: var(--wa-bg);
+  color: var(--wa-text);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.wa-widget__badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: var(--wa-surface);
+  color: var(--wa-muted);
+}
+
+.wa-widget__head h3 {
+  margin: 0.55rem 0 0.25rem;
+  font-size: 1.15rem;
+}
+
+.wa-widget__sub {
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--wa-muted);
+}
+
+.wa-form {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.wa-row {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 0.75rem;
+}
+
+@media (max-width: 460px) {
+  .wa-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.wa-field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.wa-field label {
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.wa-field select,
+.wa-field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--wa-border);
+  border-radius: 8px;
+  background: var(--wa-surface);
+  color: var(--wa-text);
+  font: inherit;
+}
+
+.wa-stepper {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr 2.25rem;
+  border: 1px solid var(--wa-border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--wa-surface);
+}
+
+.wa-stepper input {
+  border: 0;
+  border-inline: 1px solid var(--wa-border);
+  border-radius: 0;
+  text-align: center;
+  background: transparent;
+  -moz-appearance: textfield;
+}
+
+.wa-stepper input::-webkit-inner-spin-button,
+.wa-stepper input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.wa-stepper button {
+  border: 0;
+  background: transparent;
+  color: var(--wa-text);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.wa-stepper button:hover {
+  background: color-mix(in srgb, var(--wa-text) 8%, transparent);
+}
+
+.wa-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.65rem 0.8rem;
+  border-radius: 8px;
+  background: var(--wa-surface);
+  font-size: 0.92rem;
+}
+
+.wa-error {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #dc2626;
+}
+
+.wa-submit {
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-radius: 10px;
+  background: var(--wa-accent);
+  color: var(--wa-accent-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wa-submit:hover {
+  filter: brightness(1.06);
+}
+
+.wa-widget :focus-visible {
+  outline: 2px solid var(--wa-accent);
+  outline-offset: 2px;
+}
+
+.wa-preview-wrap {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--wa-muted);
+  word-break: break-word;
+}
+
+  </style>
+  <title>Whatsapp order</title>
+</head>
+<body>
+  <section class="wa-widget" aria-labelledby="waWidgetTitle">
+  <div class="wa-widget__head">
+    <span class="wa-widget__badge">Frontend Lab</span>
+    <h3 id="waWidgetTitle">One-Tap WhatsApp Order</h3>
+    <p class="wa-widget__sub">
+      Pick an item, adjust quantity, and open WhatsApp with a pre-filled message. No backend or checkout form required.
+    </p>
+  </div>
+
+  <form class="wa-form" id="waOrderForm" novalidate>
+    <div class="wa-field">
+      <label for="waItem">Item</label>
+      <select id="waItem" name="item">
+        <option value="Ripe Pineapple Box (5 kg)" data-price="650">Ripe Pineapple Box (5 kg) — NPR 650</option>
+        <option value="Organic Compost Sack (25 kg)" data-price="900">Organic Compost Sack (25 kg) — NPR 900</option>
+        <option value="Fresh Farm Basket" data-price="1200">Fresh Farm Basket — NPR 1,200</option>
+      </select>
+    </div>
+
+    <div class="wa-row">
+      <div class="wa-field">
+        <label for="waQty">Quantity</label>
+        <div class="wa-stepper">
+          <button type="button" id="waDec" aria-label="Decrease quantity">&minus;</button>
+          <input id="waQty" name="qty" type="number" min="1" max="50" value="1" inputmode="numeric" />
+          <button type="button" id="waInc" aria-label="Increase quantity">+</button>
+        </div>
+      </div>
+
+      <div class="wa-field">
+        <label for="waLocation">Pickup / Area</label>
+        <input id="waLocation" name="location" type="text" placeholder="e.g. Suryodaya 6" maxlength="80" />
+      </div>
+    </div>
+
+    <div class="wa-field">
+      <label for="waNote">Note (optional)</label>
+      <input id="waNote" name="note" type="text" placeholder="e.g. Call before delivery" maxlength="120" />
+    </div>
+
+    <div class="wa-summary" aria-live="polite">
+      <span>Estimated total</span>
+      <strong id="waTotal">NPR 650</strong>
+    </div>
+
+    <p class="wa-error" id="waError" role="alert" hidden></p>
+
+    <button type="submit" class="wa-submit">
+      Order on WhatsApp
+    </button>
+
+    <p class="wa-preview-wrap">
+      Message preview: <code id="waPreview"></code>
+    </p>
+  </form>
+</section>
+
+</body>
+  <script>
+    (() => {
+  const WHATSAPP_PHONE = "9779842106847";
+
+  const form = document.getElementById("waOrderForm");
+  if (!form) return;
+
+  const itemSelect = document.getElementById("waItem");
+  const qtyInput = document.getElementById("waQty");
+  const decBtn = document.getElementById("waDec");
+  const incBtn = document.getElementById("waInc");
+  const locationInput = document.getElementById("waLocation");
+  const noteInput = document.getElementById("waNote");
+  const totalEl = document.getElementById("waTotal");
+  const previewEl = document.getElementById("waPreview");
+  const errorEl = document.getElementById("waError");
+
+  const formatNPR = (amount) => `NPR ${Number(amount).toLocaleString("en-US")}`;
+
+  const getQty = () => {
+    const parsed = parseInt(qtyInput.value, 10);
+    return Number.isFinite(parsed) ? Math.min(50, Math.max(1, parsed)) : 1;
+  };
+
+  const buildMessage = () => {
+    const selected = itemSelect.options[itemSelect.selectedIndex];
+    const unitPrice = Number(selected.dataset.price || 0);
+    const qty = getQty();
+    const total = unitPrice * qty;
+    const area = locationInput.value.trim();
+    const note = noteInput.value.trim();
+
+    const lines = [
+      "Hi! I'd like to place an order:",
+      `• ${selected.value} × ${qty} (${formatNPR(total)})`,
+    ];
+    if (area) lines.push(`• Area: ${area}`);
+    if (note) lines.push(`• Note: ${note}`);
+
+    return { message: lines.join("\n"), total };
+  };
+
+  const syncUI = () => {
+    const { message, total } = buildMessage();
+    totalEl.textContent = formatNPR(total);
+    previewEl.textContent = message.replace(/\n/g, " / ");
+    errorEl.hidden = true;
+  };
+
+  decBtn.addEventListener("click", () => {
+    qtyInput.value = String(getQty() - 1);
+    syncUI();
+  });
+
+  incBtn.addEventListener("click", () => {
+    qtyInput.value = String(getQty() + 1);
+    syncUI();
+  });
+
+  [itemSelect, qtyInput, locationInput, noteInput].forEach((el) => {
+    el.addEventListener("input", syncUI);
+    el.addEventListener("change", syncUI);
+  });
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const qty = parseInt(qtyInput.value, 10);
+
+    if (!Number.isFinite(qty) || qty < 1 || qty > 999) {
+      errorEl.textContent = "Please enter a quantity between 1 and 999.";
+      errorEl.hidden = false;
+      qtyInput.focus();
+      return;
+    }
+
+    qtyInput.value = String(qty);
+    const { message } = buildMessage();
+    const url = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+  });
+
+  syncUI();
+})();
+
+  </script>
+</html>
