@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pukar Khatiwada | Developer and Blogger in Ilam, Nepal</title>
-  <meta name="description" content="Pukar Khatiwada is a frontend developer and blogger in Ilam, Nepal, building simple, fast websites and writing about travel and the web." />
+  <title>Pukar Khatiwada | Frontend Developer in Ilam & Jhapa, Nepal</title>
+  <meta name="description" content="Frontend developer in Ilam and Jhapa, Nepal, building fast, hand-coded websites for small businesses, startups and individuals." />
   <meta name="author" content="Pukar Khatiwada" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="theme-color" content="#ffffff" />
@@ -13,9 +13,12 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://khatiwadapukar.com.np/" />
   <meta property="og:site_name" content="Pukar Khatiwada" />
-  <meta property="og:title" content="Pukar Khatiwada | Developer and Blogger in Ilam, Nepal" />
-  <meta property="og:description" content="Pukar Khatiwada is a frontend developer and blogger in Ilam, Nepal, building simple, fast websites and writing about travel and the web." />
+  <meta property="og:title" content="Pukar Khatiwada | Frontend Developer in Ilam & Jhapa, Nepal" />
+  <meta property="og:description" content="Frontend developer in Ilam and Jhapa, Nepal, building fast, hand-coded websites for small businesses, startups and individuals." />
   <meta property="og:image" content="https://khatiwadapukar.com.np/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Pukar Khatiwada, frontend developer" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d1d1f'/%3E%3Ctext x='50%25' y='57%25' dominant-baseline='middle' text-anchor='middle' font-family='-apple-system,Helvetica,Arial,sans-serif' font-weight='600' font-size='26' fill='%230071e3'%3EPK%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="/style.css" />
@@ -24,7 +27,7 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9624180882102287"
      crossorigin="anonymous"></script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Person","@id":"https://khatiwadapukar.com.np/#person","name":"Pukar Khatiwada","url":"https://khatiwadapukar.com.np/","jobTitle":["Frontend Developer","Blogger"],"email":"mailto:pukarkdev@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Ilam","addressCountry":"Nepal"},"knowsAbout":["HTML5","CSS3","JavaScript","Responsive Web Design","Web Accessibility","SEO"]}
+  {"@context":"https://schema.org","@type":"Person","@id":"https://khatiwadapukar.com.np/#person","name":"Pukar Khatiwada","url":"https://khatiwadapukar.com.np/","jobTitle":["Frontend Developer","Blogger"],"email":"mailto:pukarkdev@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Ilam","addressRegion":"Koshi","addressCountry":"Nepal"},"knowsAbout":["HTML5","CSS3","JavaScript","Responsive Web Design","Web Accessibility","SEO"]}
   </script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"WebSite","url":"https://khatiwadapukar.com.np/","name":"Pukar Khatiwada","author":{"@id":"https://khatiwadapukar.com.np/#person"},"inLanguage":"en"}
@@ -40,32 +43,34 @@
 <body>
 <a href="#main-content" class="skip-link">Skip to content</a>
 
-<div class="mobile-nav" id="mobileNav"><a href="/">Home</a><a href="/about.html">About</a><a href="/blogs.html">Blog</a><a href="/contact.html">Contact</a></div>
+<header>
 <nav id="mainNav" aria-label="Main">
   <a class="nav-logo" href="/">Pukar<span>.</span></a>
   <ul class="nav-links"><li><a href="/" aria-current="page">Home</a></li><li><a href="/about.html">About</a></li><li><a href="/blogs.html">Blog</a></li><li><a href="/contact.html">Contact</a></li></ul>
   <button class="hamburger" id="ham" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileNav"><span></span><span></span><span></span></button>
 </nav>
+<div class="mobile-nav" id="mobileNav"><a href="/">Home</a><a href="/about.html">About</a><a href="/blogs.html">Blog</a><a href="/contact.html">Contact</a></div>
+</header>
 
 <main id="main-content">
 
   <section class="hero" id="home">
     <h1 class="hero-name">Pukar Khatiwada</h1>
-    <p class="hero-eyebrow" style="margin:1.1rem 0 0">Frontend developer and blogger in Ilam, Nepal</p>
-    <p class="hero-tagline">I build websites by hand, and when I’m not doing that, I’m usually writing about something I’ve learned or somewhere I’ve been.</p>
+    <p class="hero-eyebrow" style="margin:1.1rem 0 0">Frontend developer in Ilam &amp; Jhapa, Nepal</p>
+    <p class="hero-tagline">I build fast, hand-coded websites with plain HTML, CSS, and just enough JavaScript—no bloated templates, no slow page builders. Built to load fast on any phone and any connection.</p>
     <div class="hero-ctas">
       <a href="#projects" class="btn btn-primary">See my work</a>
-      <a href="/blogs.html" class="btn btn-ghost">Read the blog</a>
+      <a href="#contact" class="btn btn-ghost">Get in touch</a>
     </div>
   </section>
 
   <section id="about">
-    <h2 class="title">I build things, and I write about them too</h2>
+    <h2 class="title">About me</h2>
     <div style="max-width:720px">
       <div class="prose">
-        <p>Hey, I’m Pukar. I live in Ilam, a small town in eastern Nepal where the hills are green, the tea gardens go on and on, and the mornings are often foggy. Life moves slowly here, and I’ve grown to like that.</p>
-        <p>By day I make websites, mostly for small businesses, individuals and startups in Nepal. I like them simple and quick, so they still work well on an older phone or a slow connection.</p>
-        <p>I’m a blogger as well. Some posts are about code, like whether you really need a framework. Others are about the road, like a day trip to Mirik with friends and the view of Kanchenjunga that came with it. There’s more on my <a href="/about.html" style="color:var(--accent)">About page</a>.</p>
+        <p>Hey, I’m Pukar. I split my time between the green hills of Ilam and Bhadrapur, Jhapa.</p>
+        <p>I build fast sites for small businesses, startups and individuals in Nepal, mostly in plain HTML, CSS and JavaScript. I reach for React only when a project truly needs it.</p>
+        <p>I also blog about code and the road. <a href="/about.html" style="color:var(--accent)">More about me</a>.</p>
       </div>
     </div>
   </section>
@@ -75,7 +80,7 @@
     <div class="post-list" style="max-width:760px;margin-top:2rem">
       <article class="post-card">
         <p class="post-meta">December 25, 2026 &middot; Travel</p>
-        <h2><a href="/blog/why-should-we-even-travel.html">Why Should We Even Travel?</a></h2>
+        <h3><a href="/blog/why-should-we-even-travel.html">Why Should We Even Travel?</a></h3>
         <p>Maybe travelling isn’t only about seeing new places. Maybe it’s about finding out how big, beautiful and different the world really is.</p>
         <a class="read-more" href="/blog/why-should-we-even-travel.html">Read the post</a>
       </article>
@@ -94,9 +99,22 @@
       <article class="project-entry">
         <span class="project-status"><span class="dot"></span> Live</span>
         <h3 class="project-name">Nepal Krishi Tatha Pasupanchi Farm</h3>
-        <p class="project-desc">An organic pineapple farm in Bhadrapur, Jhapa needed a website that felt as straightforward as the fruit they sell. I built it from start to finish: search-friendly groundwork, a photo gallery of the farm, customer testimonials, and a WhatsApp button so people can message in an order instead of filling out a form.</p>
+        <p class="project-desc"><strong>Client:</strong> an organic pineapple farm in Bhadrapur.</p>
+        <p class="project-desc"><strong>Challenge:</strong> give the farm a site as straightforward as its fruit, and make ordering easy without a form.</p>
+        <p class="project-desc"><strong>What I built:</strong> an HTML5/CSS3 site with local SEO groundwork, a photo gallery, testimonials and a one-tap WhatsApp order button.</p>
+        <p class="project-desc"><strong>Result:</strong> the farm’s site is live, with WhatsApp ordering built in.</p>
+        <!-- TODO: add real numbers, e.g. "Lighthouse performance: __/100" or "__ WhatsApp enquiries per month" -->
+        <!-- TODO: add <a class="project-btn" href="BUILD-NOTES-URL">Build notes</a> below -->
         <div class="project-tags"><span class="project-tag">HTML5</span><span class="project-tag">CSS3</span><span class="project-tag">SEO</span><span class="project-tag">Responsive</span></div>
         <a href="https://www.nepalkrishifarm.com.np" class="project-btn" target="_blank" rel="noopener">Visit the site</a>
+      </article>
+      <article class="project-entry">
+        <span class="project-status"><span class="dot"></span> Live</span>
+        <h3 class="project-name">This portfolio</h3>
+        <p class="project-desc">khatiwadapukar.com.np is hand-written HTML, CSS and a little JavaScript, with no framework or build step.</p>
+        <p class="project-desc">It has a responsive menu, a dark mode that follows your device, a skip link and structured data for search.</p>
+        <div class="project-tags"><span class="project-tag">HTML5</span><span class="project-tag">CSS3</span><span class="project-tag">JavaScript</span></div>
+        <a href="#main-content" class="project-btn">You’re looking at it</a>
       </article>
     </div>
   </section>
@@ -126,7 +144,8 @@
     <h2 class="title">Have a project in mind?</h2>
     <p class="contact-subtitle">Tell me what you're trying to build and I'll tell you honestly whether I'm the right person for it. I read every message myself.</p>
     <a href="/contact.html" class="btn btn-primary">Get in touch</a>
-    <p class="contact-meta">pukarkdev@gmail.com &middot; I usually reply within a day</p>
+    <p class="contact-meta"><a href="mailto:pukarkdev@gmail.com">pukarkdev@gmail.com</a></p>
+    <p class="contact-meta">Currently booking 1–2 small projects &middot; I reply within 24 hours</p>
   </section>
 </main>
 
