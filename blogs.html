@@ -24,6 +24,18 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9624180882102287"
      crossorigin="anonymous"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","name":"Pukar Khatiwada's Blog","url":"https://khatiwadapukar.com.np/blogs.html","author":{"@id":"https://khatiwadapukar.com.np/#person"}}</script>
+  <style>
+    .filters{display:flex;flex-wrap:wrap;gap:.6rem;margin:0 0 1.5rem}
+    .filters button{font:inherit;font-size:.9rem;padding:.45em 1.15em;border-radius:980px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+    .filters button:hover{color:var(--accent);border-color:var(--accent)}
+    .filters button[aria-pressed="true"]{background:#0071e3;border-color:#0071e3;color:#fff}
+    .post-card{position:relative;cursor:pointer}
+    .post-card[hidden]{display:none}
+    .post-card h2 a::after{content:"";position:absolute;inset:0;border-radius:20px}
+    .post-card:hover h2 a{color:var(--accent)}
+    .post-card:focus-within{outline:2px solid var(--accent);outline-offset:3px}
+    .post-cat{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.03em;padding:.3em .85em;border-radius:980px;background:var(--paper-2);color:var(--accent);margin-bottom:.7rem}
+  </style>
 </head>
 <body>
 <a href="#main-content" class="skip-link">Skip to content</a>
@@ -43,40 +55,52 @@
   <div class="page-body">
     <div class="layout">
       <div>
+        <div class="filters" role="group" aria-label="Filter posts by category">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="travel" aria-pressed="false">Travel</button>
+          <button type="button" data-filter="coding" aria-pressed="false">Coding</button>
+        </div>
         <div class="post-list" id="posts">
           <!-- ============================================================
                HOW TO ADD A NEW POST
                1) Copy blog/mirik-day-trip.html to blog/your-post-name.html and edit it.
-               2) Copy the <article class="post-card"> below, paste it ABOVE
+               2) Copy the whole <article class="post-card" data-cat="..."> card below, paste it ABOVE
                   the existing one (newest first), and change title, date, link.
+                  Set data-cat to travel or coding, and change the <span class="post-cat"> label to match.
+                  (For a new category, also add a button in the filter bar above the list.)
                3) Add the new page to sitemap.xml.
           ============================================================ -->
-          <article class="post-card">
-            <p class="post-meta">December 23, 2026 &middot; Web development &middot; 9 min read</p>
+          <article class="post-card" data-cat="coding">
+            <span class="post-cat">Coding</span>
+            <p class="post-meta">December 23, 2026 &middot; 9 min read</p>
             <h2><a href="/blog/do-you-need-a-framework-to-build-a-website.html">Do You Really Need a Framework to Build a Website?</a></h2>
             <p>Do you really need React or another framework to build a website? What HTML, CSS and JavaScript can do on their own, when frameworks help, and what beginners should learn first.</p>
             <a class="read-more" href="/blog/do-you-need-a-framework-to-build-a-website.html">Read the post</a>
           </article>
-          <article class="post-card">
-            <p class="post-meta">December 22, 2026 &middot; Technology &middot; 11 min read</p>
+          <article class="post-card" data-cat="coding">
+            <span class="post-cat">Coding</span>
+            <p class="post-meta">December 22, 2026 &middot; 11 min read</p>
             <h2><a href="/blog/will-ai-replace-programmers.html">Is AI Going to Replace Programmers?</a></h2>
             <p>AI can write code, fix errors and build simple apps. So are programmers becoming unnecessary? A look at what AI can really do, where it struggles, and what to learn next.</p>
             <a class="read-more" href="/blog/will-ai-replace-programmers.html">Read the post</a>
           </article>
-          <article class="post-card">
-            <p class="post-meta">December 21, 2026 &middot; Web development &middot; 16 min read</p>
+          <article class="post-card" data-cat="coding">
+            <span class="post-cat">Coding</span>
+            <p class="post-meta">December 21, 2026 &middot; 16 min read</p>
             <h2><a href="/blog/web-development-beginners-guide.html">Web Development: From Your First Line of Code to Building Real Websites</a></h2>
             <p>What to learn, how long it takes, how websites work, and how to grow from a complete beginner into a confident developer.</p>
             <a class="read-more" href="/blog/web-development-beginners-guide.html">Read the guide</a>
           </article>
-          <article class="post-card">
-            <p class="post-meta">December 20, 2026 &middot; Travel &middot; 6 min read</p>
+          <article class="post-card" data-cat="travel">
+            <span class="post-cat">Travel</span>
+            <p class="post-meta">December 20, 2026 &middot; 6 min read</p>
             <h2><a href="/blog/ramite-danda.html">Beyond the Hype: Rediscovering Ilam</a></h2>
             <p>The morning after Mirik, we climbed to Pathibhara and then went looking for a view of the Terai. What we found at Ramite Danda reminded us how beautiful home is.</p>
             <a class="read-more" href="/blog/ramite-danda.html">Read the story</a>
           </article>
-          <article class="post-card">
-            <p class="post-meta">December 20, 2026 &middot; Travel &middot; 5 min read</p>
+          <article class="post-card" data-cat="travel">
+            <span class="post-cat">Travel</span>
+            <p class="post-meta">December 20, 2026 &middot; 5 min read</p>
             <h2><a href="/blog/mirik-day-trip.html">Four Friends, Two Wheels and a Mountain Called Kanchenjunga</a></h2>
             <p>A spontaneous day trip from Bhadrapur, Nepal, to Mirik, India, with a missing border pass, a taxi ride through the hills and a very clear view of Kanchenjunga.</p>
             <a class="read-more" href="/blog/mirik-day-trip.html">Read the story</a>
@@ -112,6 +136,21 @@
       </aside>
     </div>
   </div>
+  <script>
+  (function(){
+    var btns=document.querySelectorAll('.filters button'),cards=document.querySelectorAll('#posts .post-card');
+    function label(b){var k=b.getAttribute('data-filter'),n=0;
+      cards.forEach(function(c){if(k==='all'||c.getAttribute('data-cat')===k)n++});
+      b.textContent=b.textContent.replace(/\s*\(\d+\)$/,'')+' ('+n+')';}
+    function show(k){
+      cards.forEach(function(c){c.hidden=!(k==='all'||c.getAttribute('data-cat')===k)});
+      btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-filter')===k))});
+    }
+    btns.forEach(function(b){label(b);b.addEventListener('click',function(){show(b.getAttribute('data-filter'))})});
+    var h=(location.hash||'').replace('#','');
+    if(h==='travel'||h==='coding')show(h);
+  })();
+  </script>
 </main>
 
 <button class="to-top" id="toTop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
