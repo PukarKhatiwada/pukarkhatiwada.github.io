@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101827" />
+  <title>Pukar Khatiwada | Profile Card</title>
+  <style>
+    :root {
+      --bg: #eef2f7;
+      --ink: #172033;
+      --muted: #667085;
+      --accent: #65d6b2;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    html {
+      min-width: 320px;
+      min-height: 100%;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: clamp(12px, 3.5vw, 36px);
+      padding-top: max(clamp(12px, 3.5vw, 36px), env(safe-area-inset-top));
+      padding-bottom: max(clamp(12px, 3.5vw, 36px), env(safe-area-inset-bottom));
+      background:
+        radial-gradient(circle at 15% 15%, #d8f5eb 0, transparent 30%),
+        radial-gradient(circle at 90% 85%, #dce7ff 0, transparent 32%),
+        var(--bg);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .profile-card {
+      width: min(100%, 410px);
+      min-width: 0;
+      overflow: hidden;
+      border-radius: 26px;
+      background: var(--card);
+      box-shadow: 0 24px 70px rgba(24, 39, 75, .16);
+      border: 1px solid rgba(255,255,255,.8);
+    }
+    .cover {
+      height: 132px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(125deg, #101827, #183b4a 58%, #287b70);
+    }
+    .cover::before, .cover::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 50%;
+    }
+    .cover::before { width: 240px; height: 240px; right: -65px; top: -145px; }
+    .cover::after { width: 180px; height: 180px; right: 15px; top: -95px; }
+    .cover-label {
+      position: absolute;
+      top: 22px;
+      left: 24px;
+      color: rgba(255,255,255,.78);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+    }
+    .content {
+      min-width: 0;
+      padding: 0 clamp(18px, 6vw, 28px) 26px;
+    }
+    .profile-columns { min-width: 0; }
+    .intro-column, .more-column { min-width: 0; }
+    .avatar-wrap { margin-top: -57px; position: relative; width: 112px; }
+    .avatar {
+      display: block;
+      width: 112px;
+      height: 112px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 23px;
+      border: 5px solid white;
+      background: #e7edf2;
+      box-shadow: 0 8px 22px rgba(16,24,39,.15);
+    }
+    .online {
+      position: absolute;
+      width: 17px;
+      height: 17px;
+      right: 3px;
+      bottom: 5px;
+      border: 3px solid white;
+      border-radius: 50%;
+      background: #35bd83;
+    }
+    .eyebrow {
+      margin: 19px 0 5px;
+      color: #269b7b;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(23px, 6vw, 29px);
+      line-height: 1.15;
+      letter-spacing: -.04em;
+      overflow-wrap: anywhere;
+    }
+    .role { margin: 7px 0 0; color: var(--muted); font-size: 14px; }
+    .bio {
+      margin: 20px 0 19px;
+      overflow-wrap: anywhere;
+      color: #596579;
+      font-size: 13px;
+      line-height: 1.75;
+    }
+    .divider { height: 1px; background: #edf0f4; margin: 18px 0; }
+    .section-title {
+      margin: 0 0 12px;
+      color: #8791a2;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: #f0f8f5;
+      color: #277a65;
+      font-size: 11px;
+      font-weight: 650;
+    }
+    .details { display: grid; gap: 11px; }
+    .detail {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      color: #536074;
+      font-size: 12px;
+    }
+    .detail > span:last-child {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .detail-icon {
+      width: 29px; height: 29px; display: grid; place-items: center;
+      flex: 0 0 29px; border-radius: 9px; background: #f3f5f8; color: #277a65;
+      font-size: 13px;
+    }
+    .detail strong { display: block; color: #263247; font-size: 11px; margin-bottom: 2px; }
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 23px;
+    }
+    .socials { display: flex; gap: 7px; }
+    .socials a {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: #f2f5f7;
+      color: #344054;
+      text-decoration: none;
+      transition: transform .2s, background .2s, color .2s;
+    }
+    .socials a:hover {
+      transform: translateY(-2px);
+      background: #e5f4ee;
+      color: #277a65;
+    }
+    .socials svg {
+      display: block;
+      width: 17px;
+      height: 17px;
+    }
+    .contact {
+      padding: 10px 15px; border-radius: 11px; background: #142b35;
+      color: white; text-decoration: none; font-size: 11px; font-weight: 750;
+      transition: transform .2s, background .2s;
+    }
+    .contact:hover { transform: translateY(-2px); background: #216451; }
+    /* Small phones */
+    @media (max-width: 380px) {
+      body { padding-inline: 10px; }
+      .profile-card { border-radius: 21px; }
+      .cover { height: 116px; }
+      .avatar-wrap { margin-top: -51px; }
+      .avatar { width: 100px; height: 100px; border-radius: 20px; }
+      .footer { align-items: stretch; }
+      .contact { text-align: center; flex: 1 1 100%; }
+    }
+
+    /* Very narrow screens and landscape phones */
+    @media (max-width: 340px) {
+      .content { padding-inline: 16px; }
+      .tags { gap: 6px; }
+      .tag { padding: 6px 9px; font-size: 10px; }
+      .socials a { width: 29px; height: 29px; }
+    }
+
+    @media (max-height: 560px) and (orientation: landscape) {
+      body { place-items: start center; }
+    }
+
+
+    /* Desktop layout: introduction on the left, details inset on the right */
+    @media (min-width: 800px) {
+      .profile-card { width: min(100%, 900px); }
+      .content { padding: 0 34px 34px; }
+      .profile-columns {
+        display: grid;
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+        gap: clamp(28px, 5vw, 58px);
+        align-items: stretch;
+      }
+      .intro-column { padding-right: clamp(8px, 2vw, 22px); }
+      .more-column {
+        display: flex;
+        align-items: center;
+        padding: 28px 0 18px clamp(22px, 3vw, 38px);
+        border-left: 1px solid #edf0f4;
+      }
+      .more-inner {
+        width: 100%;
+        max-width: 330px;
+        margin-inline: auto;
+      }
+      .more-column .section-title { margin-bottom: 20px; }
+      .more-column .footer {
+        justify-content: flex-start;
+        gap: 18px;
+        margin-top: 30px;
+      }
+      .more-column .contact { white-space: nowrap; }
+    }
+
+    /* Larger tablets and desktop screens */
+    @media (min-width: 700px) and (max-width: 799px) {
+      body { padding: 40px; }
+      .profile-card { width: min(100%, 430px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="profile-card">
+    <div class="cover">
+      <span class="cover-label">Profile card</span>
+    </div>
+
+    <div class="content">
+      <div class="profile-columns">
+        <section class="intro-column" aria-label="Introduction">
+      <div class="avatar-wrap">
+        <img class="avatar" src="/pukar-khatiwada.jpg" alt="Portrait of Pukar Khatiwada"
+             onerror="this.style.objectFit='contain'; this.style.padding='18px'; this.alt='Add pukar-khatiwada.jpg to the website root folder';" />
+        <span class="online" aria-label="Available"></span>
+      </div>
+
+      <p class="eyebrow">Hello, I'm</p>
+      <h1>Pukar Khatiwada</h1>
+      <p class="role">Frontend Developer · Creator · Learner</p>
+
+      <p class="bio">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer
+        posuere erat a ante venenatis dapibus posuere velit aliquet. Curabitur
+        blandit tempus porttitor and I enjoy turning ideas into simple,
+        thoughtful digital experiences.
+      </p>
+
+      <div class="divider"></div>
+      <p class="section-title">Things I work with</p>
+      <div class="tags">
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">Responsive Design</span>
+      </div>
+        </section>
+
+        <section class="more-column" aria-label="More information">
+          <div class="more-inner">
+            <p class="section-title">A little more</p>
+      <div class="details">
+        <div class="detail">
+          <span class="detail-icon">⌖</span>
+          <span><strong>Location</strong>Ilam, Nepal</span>
+        </div>
+        <div class="detail">
+          <span class="detail-icon">✉</span>
+          <span><strong>Email</strong>hello@example.com</span>
+        </div>
+        <div class="detail">
+          <span class="detail-icon">↗</span>
+          <span><strong>Website</strong>khatiwadapukar.com.np</span>
+        </div>
+      </div>
+
+      <div class="footer">
+        <div class="socials" aria-label="Social links">
+          <a href="#" aria-label="GitHub" title="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.77 2.02 3.18 1.45.1-.72.39-1.22.7-1.5-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.23-5.1 5.51.4.35.75 1.02.75 2.06v3.06c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="LinkedIn" title="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M20.45 20.45h-3.56v-5.58c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.68H9.35V8.98h3.42v1.57h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.26 2.37 4.26 5.45v6.3ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12Zm1.78 13.02H3.56V8.98h3.56v11.47ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="Instagram" title="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-3.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"/>
+            </svg>
+          </a>
+        </div>
+        <a class="contact" href="#">Get in touch ↗</a>
+      </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
