@@ -175,3 +175,34 @@ footer{background:var(--paper-2);padding:2.5rem var(--pad-x) 1.6rem;border-top:1
 .theme-toggle svg{width:18px;height:18px}
 
 .post-card h3{font-size:1.3rem;line-height:1.3;margin-bottom:.6rem}.post-card h3 a{text-decoration:none}
+
+/* ===== Refresh: tea-garden theme ===== */
+:root{--paper:#f6f9f6;--paper-2:#e9f0ea;--card:#fff;--ink:#14261d;--muted:#4c5f54;--faint:#687a70;--accent:#176b47;--accent-dk:#0e4d32;--line:rgba(20,38,29,.14);--line-2:rgba(20,38,29,.1);--display:'Bricolage Grotesque',var(--sans)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0e1713;--paper-2:#14201a;--card:#182720;--ink:#eaf3ed;--muted:#a9bcb1;--faint:#8da096;--accent:#6fd3a2;--accent-dk:#9be4c0}:root:not([data-theme="light"]) nav#mainNav{background:rgba(14,23,19,.94)}:root:not([data-theme="light"]) .btn-primary{background:#176b47;border-color:#176b47}}
+:root[data-theme="dark"]{--paper:#0e1713;--paper-2:#14201a;--card:#182720;--ink:#eaf3ed;--muted:#a9bcb1;--faint:#8da096;--accent:#6fd3a2;--accent-dk:#9be4c0}
+:root[data-theme="dark"] nav#mainNav{background:rgba(14,23,19,.94)}
+:root[data-theme="dark"] .btn-primary{background:#176b47;border-color:#176b47}
+nav#mainNav{background:color-mix(in srgb,var(--paper) 94%,transparent)}
+h1,h2,h3,.nav-logo,.footer-brand{font-family:var(--display)}
+.btn{border-radius:8px}
+.post-card,.project-entry,.info-card,.skill-card{border-radius:10px;box-shadow:none}
+.projects-list{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:1.5rem}
+.hero{min-height:78svh;justify-content:flex-end;color:#fff;background:linear-gradient(to top,rgba(8,25,17,.92),rgba(8,25,17,.55) 60%,rgba(8,25,17,.3)),url(/kanyam-view-ilam.jpg) center/cover}
+.hero h1,.hero .hero-eyebrow,.hero .hero-tagline,.hero .btn-ghost{color:#fff}
+.explore{position:static;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1px;background:var(--line);border-bottom:1px solid var(--line);backdrop-filter:none;padding:0}
+.explore a{background:var(--paper-2);padding:1.5rem var(--pad-x);text-decoration:none}
+.explore a:hover{background:var(--card)}
+.explore strong{display:block;font:700 1.3rem var(--display);color:var(--accent)}
+.explore span{color:var(--muted);font-size:.92rem}
+.nav-links li{position:relative}
+.sub{position:absolute;top:100%;left:-.8rem;min-width:230px;list-style:none;padding:.5rem 0;background:var(--card);border:1px solid var(--line);border-radius:10px;display:none}
+.nav-links li:hover>.sub,.nav-links li:focus-within>.sub{display:block}
+.sub a{display:block;padding:.4rem .9rem}
+.mobile-nav{justify-content:flex-start;gap:.9rem;overflow-y:auto;padding:5.5rem 1rem 2rem}
+.mobile-nav a.child{font-size:1rem;font-weight:500;color:var(--muted);margin-top:-.3rem}
+/* Whole mini project card is clickable */
+.projects-list .project-entry{position:relative;cursor:pointer}
+.projects-list .project-btn{position:static;transform:none}
+.projects-list .project-btn::after{content:'';position:absolute;inset:0;border-radius:10px}
+.projects-list .project-entry:hover{border-color:var(--accent)}
+.projects-list .project-entry:focus-within{outline:2px solid var(--accent);outline-offset:3px}
