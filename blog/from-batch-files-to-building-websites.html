@@ -1,255 +1,74 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="A personal story about learning programming, experimenting with batch files in Notepad, discovering web development on a phone, and learning HTML, CSS, JavaScript, Bootstrap, and SoloLearn.">
-  <meta name="author" content="Pukar Khatiwada">
-  <title>From Batch Files to Building Websites | Pukar Khatiwada</title>
-  <style>
-    :root {
-      --background: #f7f8fa;
-      --surface: #ffffff;
-      --text: #20242c;
-      --muted: #687181;
-      --accent: #315efb;
-      --border: #e6e9ef;
-      --code-bg: #151b28;
-      --code-text: #e7edf8;
-      --max-width: 820px;
-    }
-
-    * { box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      background: var(--background);
-      color: var(--text);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.8;
-    }
-
-    a { color: var(--accent); }
-
-    .site-header {
-      padding: 22px 20px;
-      border-bottom: 1px solid var(--border);
-      background: var(--surface);
-    }
-
-    .site-header-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .brand {
-      color: var(--text);
-      font-weight: 750;
-      text-decoration: none;
-      letter-spacing: -0.03em;
-    }
-
-    .header-note {
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    main {
-      width: min(var(--max-width), calc(100% - 40px));
-      margin: 56px auto 80px;
-    }
-
-    .article-header { margin-bottom: 42px; }
-
-    .eyebrow {
-      margin: 0 0 14px;
-      color: var(--accent);
-      font-size: 0.78rem;
-      font-weight: 750;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      margin: 0;
-      max-width: 780px;
-      font-size: clamp(2.25rem, 6vw, 4rem);
-      line-height: 1.12;
-      letter-spacing: -0.055em;
-    }
-
-    .subtitle {
-      margin: 22px 0 0;
-      color: var(--muted);
-      font-size: 1.15rem;
-      line-height: 1.7;
-    }
-
-    .article-meta {
-      margin-top: 22px;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .cover-placeholder {
-      min-height: 250px;
-      margin: 36px 0 44px;
-      padding: 24px;
-      display: grid;
-      place-items: center;
-      border: 1px dashed #aeb8ca;
-      border-radius: 18px;
-      background: linear-gradient(135deg, #e9eefc, #f4f6fb);
-      color: #52617a;
-      text-align: center;
-    }
-
-    .cover-placeholder strong {
-      display: block;
-      margin-bottom: 6px;
-      color: #33415c;
-    }
-
-    article {
-      padding: clamp(24px, 5vw, 48px);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      background: var(--surface);
-      box-shadow: 0 12px 40px rgba(24, 35, 58, 0.045);
-    }
-
-    article p { margin: 0 0 22px; }
-
-    h2 {
-      margin: 48px 0 18px;
-      font-size: clamp(1.55rem, 4vw, 2rem);
-      line-height: 1.25;
-      letter-spacing: -0.035em;
-    }
-
-    h2:first-child { margin-top: 0; }
-
-    h3 {
-      margin: 28px 0 12px;
-      font-size: 1.15rem;
-    }
-
-    ul { padding-left: 24px; }
-
-    li { margin: 7px 0; }
-
-    pre {
-      overflow-x: auto;
-      margin: 22px 0 28px;
-      padding: 22px;
-      border-radius: 12px;
-      background: var(--code-bg);
-      color: var(--code-text);
-      font: 0.9rem/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      tab-size: 2;
-    }
-
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    }
-
-    p code, li code {
-      padding: 0.15em 0.4em;
-      border-radius: 5px;
-      background: #eef1f7;
-      color: #34415a;
-      font-size: 0.9em;
-    }
-
-    .image-placeholder {
-      min-height: 150px;
-      margin: 28px 0;
-      padding: 22px;
-      display: grid;
-      place-items: center;
-      border: 1px dashed #b5bdcb;
-      border-radius: 12px;
-      background: #fafbfc;
-      color: var(--muted);
-      text-align: center;
-    }
-
-    .image-placeholder span {
-      display: block;
-      font-size: 0.85rem;
-    }
-
-    blockquote {
-      margin: 30px 0;
-      padding: 8px 0 8px 22px;
-      border-left: 4px solid var(--accent);
-      color: #465168;
-      font-size: 1.15rem;
-      font-weight: 600;
-    }
-
-    .closing {
-      margin-top: 36px;
-      padding: 26px;
-      border-radius: 14px;
-      background: #f0f4ff;
-    }
-
-    .closing p:last-child { margin-bottom: 0; }
-
-    .site-footer {
-      padding: 28px 20px;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      text-align: center;
-      font-size: 0.9rem;
-    }
-
-    @media (max-width: 600px) {
-      main {
-        width: min(100% - 24px, var(--max-width));
-        margin-top: 34px;
-      }
-
-      .site-header { padding: 17px 14px; }
-      .header-note { display: none; }
-      article { padding: 23px 19px; border-radius: 14px; }
-      .cover-placeholder { min-height: 190px; }
-      pre { padding: 17px; font-size: 0.82rem; }
-    }
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>From Batch Files to Building Websites | Pukar Khatiwada</title>
+<meta content="How I went from batch files in Notepad to writing HTML on a phone, with simple HTML, CSS, JavaScript and Bootstrap examples to try." name="description"/>
+<meta content="Pukar Khatiwada" name="author"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<meta content="#ffffff" name="theme-color"/>
+<link href="https://khatiwadapukar.com.np/blog/from-batch-files-to-building-websites.html" rel="canonical"/>
+<link href="/sitemap.xml" rel="sitemap" type="application/xml"/>
+<meta content="article" property="og:type"/>
+<meta content="https://khatiwadapukar.com.np/blog/from-batch-files-to-building-websites.html" property="og:url"/>
+<meta content="Pukar Khatiwada" property="og:site_name"/>
+<meta content="From Batch Files to Building Websites" property="og:title"/>
+<meta content="How I went from batch files in Notepad to writing HTML on a phone, with simple HTML, CSS, JavaScript and Bootstrap examples to try." property="og:description"/>
+<meta content="https://khatiwadapukar.com.np/og-image.jpg" property="og:image"/>
+<meta content="Pukar Khatiwada, frontend developer" property="og:image:alt"/>
+<meta content="2026-12-28" property="article:published_time"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d1d1f'/%3E%3Ctext x='50%25' y='57%25' dominant-baseline='middle' text-anchor='middle' font-family='-apple-system,Helvetica,Arial,sans-serif' font-weight='600' font-size='26' fill='%230071e3'%3EPK%3C/text%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
+<link href="/style.css" rel="stylesheet"/>
+<!-- Google AdSense -->
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9624180882102287"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "From Batch Files to Building Websites: My Journey Into Web Development", "description": "How I went from batch files in Notepad to writing HTML on a phone, with simple HTML, CSS, JavaScript and Bootstrap examples to try.", "image": "https://khatiwadapukar.com.np/og-image.jpg", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "author": {"@type": "Person", "name": "Pukar Khatiwada", "url": "https://khatiwadapukar.com.np/"}, "mainEntityOfPage": "https://khatiwadapukar.com.np/blog/from-batch-files-to-building-websites.html"}</script>
+<style>
+    .photo figcaption a{color:var(--accent)}
+    .article h2[id]{scroll-margin-top:5.5rem}
+    .article h3{font-size:1.15rem;margin:1.7rem 0 .5rem}
+    .article ul{margin:0 0 1.3rem 1.3rem;line-height:1.85}
+    .article li{margin-bottom:.3rem;color:var(--ink);opacity:.88}
+    .layout>*{min-width:0}
+    .table-wrap{overflow-x:auto;max-width:100%;margin:1.4rem 0}
+    .table-wrap table{width:100%;border-collapse:collapse;font-size:.95rem;min-width:420px}
+    .table-wrap th,.table-wrap td{padding:.7rem .9rem;text-align:left;border-bottom:1px solid var(--line)}
+    .table-wrap th{background:var(--paper-2);font-weight:600}
+    .closing{background:var(--paper-2);border-left:3px solid var(--accent);padding:1.2rem 1.4rem;border-radius:0 14px 14px 0;margin:2rem 0 1rem}
+    .toc ol,ol.toc{list-style:none;margin:0;padding:0;font-size:.9rem;line-height:1.9;color:var(--muted)}
+    .toc a{text-decoration:none;color:var(--muted)}.toc a:hover{color:var(--accent)}
+    .toc-inline{display:none;margin:0 0 1.6rem}
+    .toc-inline summary{cursor:pointer;font-weight:600}
+    @media(max-width:60em){.toc-inline{display:block}.side-box.toc{display:none}}
+    .article pre{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:1rem;overflow-x:auto;margin:0 0 1.3rem;font-size:.85rem;line-height:1.6}
   </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="site-header-inner">
-      <a class="brand" href="/">Khatiwada Pukar</a>
-      <span class="header-note">Personal stories · Technology · Learning</span>
-    </div>
-  </header>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header>
+<nav aria-label="Main" id="mainNav">
+<a class="nav-logo" href="/">Pukar<span>.</span></a>
+<ul class="nav-links"><li><a href="/">Home</a></li><li><a href="/about.html">About</a></li><li><a aria-current="page" href="/blogs.html">Blog</a></li><li><a href="/contact.html">Contact</a></li></ul>
+<button aria-controls="mobileNav" aria-expanded="false" aria-label="Toggle menu" class="hamburger" id="ham"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-nav" id="mobileNav"><a href="/">Home</a><a href="/about.html">About</a><a href="/blogs.html">Blog</a><a href="/contact.html">Contact</a></div>
+</header>
+<main id="main-content">
+<div class="page-head" style="padding-bottom:1.5rem;border-bottom:none">
+<p class="crumbs"><a href="/">Home</a> / <a href="/blogs.html">Blog</a> / From Batch Files to Websites</p>
+</div>
+<div class="page-body" style="padding-top:0">
+<div class="layout">
+<article class="article">
+<p class="label">Web Development · My Learning Journey</p>
+<h1>From Batch Files to Building Websites: My Journey Into Web Development</h1>
+<p class="post-meta">By Pukar Khatiwada · <time datetime="2026-12-28">December 28, 2026</time> · 10 min read</p>
+<details class="side-box toc-inline"><summary>In this article</summary><ol class="toc" style="margin-top:.8rem;line-height:1.9"><li><a href="#before-i-knew-what-programming-really-was">1. Before I Knew What Programming Really Was</a></li><li><a href="#discovering-that-i-could-code-on-a-phone">2. Discovering That I Could Code on a Phone</a></li><li><a href="#learning-through-crash-courses">3. Learning Through Crash Courses</a></li><li><a href="#my-introduction-to-bootstrap">4. My Introduction to Bootstrap</a></li><li><a href="#then-came-sololearn">5. Then Came SoloLearn</a></li><li><a href="#the-importance-of-putting-everything-together">6. The Importance of Putting Everything Together</a></li><li><a href="#learning-wasn-t-always-a-straight-line">7. Learning Wasn't Always a Straight Line</a></li><li><a href="#what-i-would-tell-someone-starting-today">8. What I Would Tell Someone Starting Today</a></li><li><a href="#looking-back">9. Looking Back</a></li></ol></details>
+<!-- COVER PHOTO: add an image here -->
 
-  <main>
-    <header class="article-header">
-      <p class="eyebrow">My learning journey</p>
-      <h1>From Batch Files to Building Websites: My Journey Into Web Development</h1>
-      <p class="subtitle">I didn't start with a powerful computer, a paid programming course, or a clear roadmap. I started with curiosity, a few lines of code, a mobile phone, and the desire to understand how things worked.</p>
-      <p class="article-meta">By Pukar Khatiwada · Technology</p>
-    </header>
-
-    <div class="cover-placeholder">
-      <div>
-        <strong>Cover image placeholder</strong>
-        Add a photo or illustration representing your early coding journey.
-      </div>
-    </div>
-
-    <article>
-      <h2>Before I Knew What Programming Really Was</h2>
+      <h2 id="before-i-knew-what-programming-really-was">1. Before I Knew What Programming Really Was</h2>
       <p>My interest in computers didn't begin with web development.</p>
       <p>Long before I knew what HTML, CSS, or JavaScript were, I had already developed a little curiosity about computers. I remember experimenting with batch files on a computer. At the time, I didn't really understand programming in the way I do today. I was simply fascinated by the idea that typing a few commands into a file could make a computer do something.</p>
       <p>I used <strong>Notepad</strong> to write those files. I would type the commands, save the file with a <code>.bat</code> extension, and run it. It was a small thing, but seeing the computer respond to something I had written felt exciting.</p>
@@ -264,11 +83,9 @@ pause</code></pre>
       <p>It might not look impressive today, but imagine discovering this for the first time without knowing much about programming. You write something, save it, execute it, and suddenly the computer responds to your instructions.</p>
       <p>That feeling of making something happen through code was probably one of the earliest things that attracted me to programming. I didn't know where that curiosity would eventually take me.</p>
 
-      <div class="image-placeholder">
-        <div><strong>Photo placeholder: The batch-file days</strong><span>Add a screenshot of Notepad with a simple .bat program, or a command prompt running it.</span></div>
-      </div>
+      <!-- PHOTO: The batch-file days. Add a screenshot of Notepad with a simple .bat program, or a command prompt running it. -->
 
-      <h2>Discovering That I Could Code on a Phone</h2>
+      <h2 id="discovering-that-i-could-code-on-a-phone">2. Discovering That I Could Code on a Phone</h2>
       <p>Eventually, my interest shifted towards web development.</p>
       <p>One thing that genuinely surprised me was discovering that I could write HTML and run it directly on my phone.</p>
       <p>I had a computer before, so it wasn't that I had never used one. But learning that I could actually develop something using a smartphone opened up a completely different possibility.</p>
@@ -287,13 +104,15 @@ pause</code></pre>
 
       <p>It was a simple beginning, but it introduced me to something fascinating: the ability to create things that people could actually see and interact with.</p>
       <p>I didn't need a complicated setup to begin. I just needed an editor, a browser, and the willingness to experiment.</p>
-      <p>That discovery changed the way I looked at my phone. It wasn't just something for entertainment or communication anymore. It could also be a tool for learning and creating.</p>
 
-      <div class="image-placeholder">
-        <div><strong>Photo placeholder: Coding on a phone</strong><span>Add a screenshot of Acode with one of your early HTML files open.</span></div>
-      </div>
+      <!-- PHOTO: Coding on a phone. Add a screenshot of Acode with one of your early HTML files open. -->
 
-      <h2>Learning Through Crash Courses</h2>
+      <p>Try one small change next. Add this inside the <code>&lt;head&gt;</code>, save and refresh:</p>
+<pre><code>&lt;style&gt;
+  body { font-family: sans-serif; padding: 20px; }
+  h1 { color: #0071e3; }
+&lt;/style&gt;</code></pre>
+<h2 id="learning-through-crash-courses">3. Learning Through Crash Courses</h2>
       <p>I didn't follow a perfectly structured curriculum. My learning process was mostly based on watching crash courses, experimenting with the examples, and trying to understand how different pieces of code worked together.</p>
       <p>I started with HTML. HTML gave me the foundation for creating webpages. I learned about headings, paragraphs, images, links, lists, forms, and the basic structure of a webpage.</p>
       <p>Then came CSS. HTML could create the structure, but CSS made it possible to control how everything looked. I began experimenting with colours, backgrounds, spacing, fonts, borders, positioning, and layouts.</p>
@@ -315,7 +134,16 @@ function showMessage() {
       <p>But that was part of the process. I would watch something, try it myself, change a few things, break something, and then try to fix it. Sometimes I understood what I was doing. Sometimes I was simply experimenting until I figured it out.</p>
       <p>Looking back, those experiments were just as important as the tutorials.</p>
 
-      <h2>My Introduction to Bootstrap</h2>
+      <p>Another one to try is changing text on the page instead of showing a pop-up:</p>
+<pre><code>&lt;p id="greeting"&gt;Hello!&lt;/p&gt;
+&lt;button id="change"&gt;Change text&lt;/button&gt;
+
+&lt;script&gt;
+  document.getElementById("change").addEventListener("click", () =&gt; {
+    document.getElementById("greeting").textContent = "You clicked the button.";
+  });
+&lt;/script&gt;</code></pre>
+<h2 id="my-introduction-to-bootstrap">4. My Introduction to Bootstrap</h2>
       <p>At some point, I was introduced to Bootstrap.</p>
       <p>Until then, I had mostly been working with plain HTML and CSS. Bootstrap introduced me to a different way of approaching website design. It was a CSS framework that provided ready-made components, styling utilities, and a responsive grid system.</p>
       <p>Instead of writing every single style from scratch, I could use predefined classes to create layouts more quickly.</p>
@@ -337,7 +165,14 @@ function showMessage() {
 
       <p>That single link makes Bootstrap's CSS available to the webpage without manually downloading and hosting the entire stylesheet.</p>
       <p>It felt like discovering another shortcut.</p>
-      <p>I also came across Bootstrap Icons and SVGs. SVG, or Scalable Vector Graphics, was another interesting discovery. Unlike ordinary raster images, SVG graphics can scale without losing their sharpness.</p>
+      <p>With that stylesheet linked, a few classes give you two columns that stack on a small screen:</p>
+<pre><code>&lt;div class="container"&gt;
+  &lt;div class="row"&gt;
+    &lt;div class="col-md-6"&gt;About me&lt;/div&gt;
+    &lt;div class="col-md-6"&gt;My projects&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<p>I also came across Bootstrap Icons and SVGs. SVG, or Scalable Vector Graphics, was another interesting discovery. Unlike ordinary raster images, SVG graphics can scale without losing their sharpness.</p>
 
       <pre><code>&lt;svg xmlns="http://www.w3.org/2000/svg"
      width="40"
@@ -351,7 +186,7 @@ function showMessage() {
       <p>I began understanding that websites weren't just about text and colours. There were frameworks, icon libraries, external resources, and countless tools that could make development easier.</p>
       <p>The web development world suddenly seemed much bigger than I had initially imagined.</p>
 
-      <h2>Then Came SoloLearn</h2>
+      <h2 id="then-came-sololearn">5. Then Came SoloLearn</h2>
       <p>Another interesting part of my learning journey was discovering SoloLearn.</p>
       <p>It wasn't just another place to read programming lessons. What caught my attention was its community.</p>
       <p>There were featured community posts, projects, code snippets, and examples created by other learners. I used to explore those posts and look at what other people were building.</p>
@@ -363,11 +198,9 @@ function showMessage() {
       <p>Before you realise it, you're no longer just looking at someone else's work. You're experimenting with your own ideas.</p>
       <p>SoloLearn helped me see what other learners were capable of, and it gave me more things to try. It also made learning feel less isolated.</p>
 
-      <div class="image-placeholder">
-        <div><strong>Photo placeholder: The SoloLearn chapter</strong><span>Add an old screenshot of your SoloLearn profile, projects, or community posts if you still have one.</span></div>
-      </div>
+      <!-- PHOTO: The SoloLearn chapter. Add an old screenshot of your SoloLearn profile, projects, or community posts if you still have one. -->
 
-      <h2>The Importance of Putting Everything Together</h2>
+      <h2 id="the-importance-of-putting-everything-together">6. The Importance of Putting Everything Together</h2>
       <p>One thing I gradually realised was that knowing individual programming concepts wasn't enough.</p>
       <p>You could know HTML tags, understand CSS properties, and learn JavaScript functions, but building an actual website required bringing everything together.</p>
       <p>For example, consider a simple personal profile card.</p>
@@ -408,16 +241,22 @@ function showMessage() {
       <p>Individually, these examples are simple. Together, they demonstrate the basic idea behind frontend development.</p>
       <p>This was one of the most important transitions in my learning process: moving from understanding individual pieces of code to understanding how they work together to create something useful.</p>
 
-      <h2>Learning Wasn't Always a Straight Line</h2>
+      <h2 id="learning-wasn-t-always-a-straight-line">7. Learning Wasn't Always a Straight Line</h2>
       <p>If I had to describe my learning experience in one word, it would probably be experimentation.</p>
       <p>I didn't always know what I should learn next. Sometimes I would watch a crash course and immediately try to recreate what I had seen. Sometimes I would discover a new CSS property and spend time experimenting with it.</p>
       <p>There were also moments when I would find an interesting project online and wonder how someone had created it. That curiosity often led me down another learning path.</p>
       <p>I learned things in fragments, revisited concepts, forgot some things, and learned them again.</p>
-      <p>And honestly, I think that's a fairly normal experience when learning something technical.</p>
       <p>Not every learning session needs to be productive in the traditional sense. Sometimes spending an hour trying to understand why a particular element isn't centred teaches you more than watching another hour-long tutorial.</p>
       <p>The important thing is to keep experimenting.</p>
 
-      <h2>What I Would Tell Someone Starting Today</h2>
+      <p>If centring is what has you stuck, try this on the parent element:</p>
+<pre><code>.parent {
+  display: flex;
+  justify-content: center;  /* across */
+  align-items: center;      /* down */
+  min-height: 300px;
+}</code></pre>
+<h2 id="what-i-would-tell-someone-starting-today">8. What I Would Tell Someone Starting Today</h2>
       <p>If you're reading this because you want to learn web development, here's what I would tell you:</p>
       <p>You don't need to wait until you have a powerful computer. You don't need to buy an expensive course immediately. You don't need to understand every programming concept before writing your first line of code.</p>
       <p>Start small.</p>
@@ -431,7 +270,7 @@ function showMessage() {
       <p>Your first project doesn't have to be impressive.</p>
       <p><strong>It just has to exist.</strong></p>
 
-      <h2>Looking Back</h2>
+      <h2 id="looking-back">9. Looking Back</h2>
       <p>When I think about where my interest in programming began, it's interesting to see how things gradually connected.</p>
       <p>From experimenting with batch files in Notepad on a computer to writing HTML on a smartphone.</p>
       <p>From watching crash courses to combining HTML, CSS, and JavaScript.</p>
@@ -440,20 +279,45 @@ function showMessage() {
       <p>I still have plenty to learn. Web development is constantly evolving, and there is always something new to explore.</p>
       <p>But perhaps that's what makes it interesting.</p>
 
-      <div class="closing">
-        <blockquote>You don't have to know where the journey will end to take the first step.</blockquote>
-        <p>Sometimes, the most important thing you can do is simply open an editor, write your first line of code, and see what happens.</p>
-        <p><strong>I started with curiosity. Maybe that's all you need, too.</strong></p>
-      </div>
-    </article>
-  </main>
+      <div class="closing">I started with curiosity. Open an editor, write your first line of code and see what happens.</div>
 
-  <footer class="site-footer">
-    © <span id="year"></span> Pukar Khatiwada · khatiwadapukar.com.np
-  </footer>
-
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+<p><a href="/blogs.html">&larr; Back to all posts</a></p>
+</article>
+<aside aria-label="Sidebar" class="sidebar">
+<div class="side-box toc"><h3>In this article</h3><ol><li><a href="#before-i-knew-what-programming-really-was">1. Before I Knew What Programming Really Was</a></li><li><a href="#discovering-that-i-could-code-on-a-phone">2. Discovering That I Could Code on a Phone</a></li><li><a href="#learning-through-crash-courses">3. Learning Through Crash Courses</a></li><li><a href="#my-introduction-to-bootstrap">4. My Introduction to Bootstrap</a></li><li><a href="#then-came-sololearn">5. Then Came SoloLearn</a></li><li><a href="#the-importance-of-putting-everything-together">6. The Importance of Putting Everything Together</a></li><li><a href="#learning-wasn-t-always-a-straight-line">7. Learning Wasn't Always a Straight Line</a></li><li><a href="#what-i-would-tell-someone-starting-today">8. What I Would Tell Someone Starting Today</a></li><li><a href="#looking-back">9. Looking Back</a></li></ol></div>
+<div class="side-box"><h3>About the author</h3><p>I'm Pukar, a frontend developer from Ilam, Nepal. I write about building websites, and sometimes about where I've been. <a href="/about.html" style="color:var(--accent)">Read more</a></p></div>
+<!-- AD SLOT: Article sidebar (sticky 300x600 or responsive)
+         Nothing is shown here yet. Create an ad unit in AdSense, then paste this block here with its slot number:
+         <aside class="ad-slot tall" aria-label="Advertisement">
+           <ins class="adsbygoogle" style="display:block"
+                data-ad-client="ca-pub-9624180882102287"
+                data-ad-slot="1234567890"
+                data-ad-format="auto" data-full-width-responsive="true"></ins>
+           <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+         </aside>
+    -->
+</aside>
+</div>
+</div>
+</main>
+<button aria-label="Back to top" class="to-top" id="toTop"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><line x1="12" x2="12" y1="19" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg></button>
+<div aria-label="Cookie notice" class="cookie" id="cookie" role="dialog">
+<p>This site uses cookies, including from Google, to show ads and understand traffic. Read the <a href="/privacy-policy.html">privacy policy</a> for details.</p>
+<button id="cookieBtn" type="button">Got it</button>
+</div>
+<footer>
+<div class="footer-grid">
+<div>
+<div class="footer-brand">Pukar Khatiwada</div>
+<p class="footer-about">Frontend developer in Ilam, Nepal. I build websites by hand and write about the things I learn along the way.</p>
+</div>
+<ul class="footer-links">
+<li><a href="/">Home</a></li><li><a href="/about.html">About</a></li><li><a href="/blogs.html">Blog</a></li>
+<li><a href="/contact.html">Contact</a></li><li><a href="/privacy-policy.html">Privacy Policy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="/disclaimer.html">Disclaimer</a></li>
+</ul>
+</div>
+<p class="footer-copy">© <span id="yr">2026</span> Pukar Khatiwada · Ilam, Nepal · khatiwadapukar.com.np</p>
+</footer>
+<script defer="" src="/main.js"></script>
 </body>
 </html>
