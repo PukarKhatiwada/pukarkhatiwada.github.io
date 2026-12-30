@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Build a WhatsApp order button for a small cafe or restaurant with HTML, CSS, and JavaScript—plus its real operational limits.">
+  <title>WhatsApp Order Button for Cafes and Restaurants</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f4f6f4; color: #252a26; font: 16px/1.75 Arial, sans-serif; }
+    main { width: min(880px, calc(100% - 32px)); margin: 32px auto; padding: clamp(22px, 5vw, 54px); background: #fff; border-radius: 14px; }
+    h1, h2, h3 { line-height: 1.3; }
+    h1 { font-size: clamp(2rem, 5vw, 3rem); margin-top: 0.2em; }
+    h2 { margin-top: 2.2em; }
+    p, li, td, th { color: #343b35; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.95rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e0e8e1; vertical-align: top; }
+    th { background: #f4f7f5; color: #1d2620; }
+    .intro { color: #626b64; font-size: 1.12rem; }
+    .note { padding: 15px 18px; background: #f0f6f1; border-left: 4px solid #168653; border-radius: 7px; }
+    pre { overflow-x: auto; padding: 20px; background: #17211b; color: #eaf4ed; border-radius: 9px; font: 13px/1.65 Consolas, monospace; }
+    code { font-family: Consolas, monospace; }
+    :not(pre) > code { background: #edf1ed; padding: 2px 5px; border-radius: 4px; }
+    footer { margin-top: 3em; padding-top: 1em; border-top: 1px solid #ddd; color: #626b64; font-size: 0.95rem; }
+    @media (max-width: 600px) { main { width: 100%; margin: 0; border-radius: 0; } pre { font-size: 12px; } }
+    .btn { display: inline-block; margin: 0 8px 8px 0; padding: 8px 16px; border: 0; border-radius: 7px; background: #168653; color: #fff; font: bold 14px Arial, sans-serif; text-decoration: none; cursor: pointer; }
+  </style>
+</head>
+<body>
+<main>
+<p><a href="/blogs.html">&larr; All blog posts</a></p>
+<article>
+  <header>
+    <p class="intro">Practical front-end guide</p>
+    <h1>How to Add a WhatsApp Order Button for a Small Cafe</h1>
+  <p class="intro">December 31, 2026 &middot; 4 min read</p>
+    <p class="intro">A single-file HTML, CSS, and JavaScript form that pre-fills a WhatsApp order—and where it breaks down once volume grows.</p>
+    <!-- Add a photo of your counter, menu, or ordering flow here. -->
+  </header>
+
+  <h2>Why start here?</h2>
+  <p>For low-volume cafes, bakeries, or home kitchens, spinning up a database, admin dashboard, and payment backend is often overkill. A WhatsApp click-to-chat button meets customers in an app they already have, with zero account setup.</p>
+  <p>The catch is expectations: this pattern drafts a message, not a confirmed ticket. Before editing anything, swap <code>977XXXXXXXXXX</code> for your real international number (digits only—no <code>+</code>, spaces, or dashes) and update the sample menu.</p>
+
+  <h2>The mechanics</h2>
+  <p>WhatsApp pre-fills chats through <code>https://wa.me/&lt;digits&gt;?text=&lt;encoded-message&gt;</code>. Your script reads the form fields, encodes punctuation and line breaks safely, and opens that URL.</p>
+
+  <h2>Complete working example</h2>
+  <p>Save this as <code>index.html</code> and open it in a browser to test.</p>
+  <a class="btn" href="/mini-project/whatsapp-order-btn.html">Try it</a><button type="button" class="btn" id="copyBtn">Copy code</button><span id="msg" role="status"></span>
+  <pre><code id="code">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;WhatsApp Order Button&lt;/title&gt;
+  &lt;style&gt;
+    body { font-family: Arial, sans-serif; max-width: 480px; margin: 40px auto; padding: 20px; background: #f5f5f5; }
+    .order-box { background: #fff; padding: 24px; border-radius: 12px; }
+    label { display: block; margin-top: 14px; font-weight: bold; }
+    input, select, textarea, button { width: 100%; padding: 12px; margin-top: 6px; font: inherit; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
+    button { margin-top: 20px; border: 0; background: #168b50; color: #fff; font-weight: bold; cursor: pointer; }
+    button:hover { background: #116b3d; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="order-box"&gt;
+    &lt;h2&gt;Place Your Order&lt;/h2&gt;
+    &lt;form id="orderForm"&gt;
+      &lt;label for="customer"&gt;Your name&lt;/label&gt;
+      &lt;input id="customer" type="text" required&gt;
+
+      &lt;label for="item"&gt;Choose an item&lt;/label&gt;
+      &lt;select id="item"&gt;
+        &lt;option value="Coffee - Rs. 150" data-price="150"&gt;Coffee - Rs. 150&lt;/option&gt;
+        &lt;option value="Milk Tea - Rs. 60" data-price="60"&gt;Milk Tea - Rs. 60&lt;/option&gt;
+        &lt;option value="Veg Sandwich - Rs. 180" data-price="180"&gt;Veg Sandwich - Rs. 180&lt;/option&gt;
+        &lt;option value="Burger - Rs. 250" data-price="250"&gt;Burger - Rs. 250&lt;/option&gt;
+      &lt;/select&gt;
+
+      &lt;label for="quantity"&gt;Quantity&lt;/label&gt;
+      &lt;input id="quantity" type="number" min="1" max="20" value="1" required&gt;
+
+      &lt;label for="note"&gt;Special instructions (optional)&lt;/label&gt;
+      &lt;textarea id="note" rows="3" placeholder="Less sugar, no onions, etc."&gt;&lt;/textarea&gt;
+
+      &lt;p style="font-size:1.2rem"&gt;Total: &lt;strong id="total"&gt;Rs. 150&lt;/strong&gt;&lt;/p&gt;
+
+      &lt;p style="margin:16px 0 6px;font-weight:bold"&gt;Message preview&lt;/p&gt;
+      &lt;div id="preview" style="white-space:pre-wrap;overflow-wrap:anywhere;background:#dcf8c6;color:#111;padding:12px;border-radius:10px"&gt;&lt;/div&gt;
+
+      &lt;button type="submit"&gt;Order on WhatsApp&lt;/button&gt;
+    &lt;/form&gt;
+  &lt;/div&gt;
+
+  &lt;script&gt;
+    // Price of the chosen item x quantity
+    function getTotal() {
+      const price = document.getElementById("item").selectedOptions[0].dataset.price;
+      const quantity = Number(document.getElementById("quantity").value);
+      return Number(price) * Math.max(quantity, 0);
+    }
+
+    const restaurantNumber = "977XXXXXXXXXX";
+
+    document.getElementById("orderForm").addEventListener("submit", (event) =&gt; {
+      event.preventDefault();
+
+      const customer = document.getElementById("customer").value.trim();
+      const item = document.getElementById("item").value;
+      const quantity = Number(document.getElementById("quantity").value);
+      const note = document.getElementById("note").value.trim() || "None";
+
+      if (!customer || Number.isNaN(quantity) || quantity &lt; 1) {
+        alert("Please enter your name and a valid quantity.");
+        return;
+      }
+
+      const text = [
+        "Hello! I would like to place an order.",
+        "",
+        `Name: ${customer}`,
+        `Item: ${item}`,
+        `Quantity: ${quantity}`,
+        `Total: Rs. ${getTotal()}`,
+        `Special instructions: ${note}`
+      ].join("\n");
+
+      const whatsappURL = `https://wa.me/${restaurantNumber}?text=${encodeURIComponent(text)}`;
+      window.open(whatsappURL, "_blank", "noopener,noreferrer");
+    });
+  &lt;/script&gt;
+&lt;script&gt;
+    function showPreview() {
+      document.getElementById("total").textContent = `Rs. ${getTotal()}`;
+      const get = (id) =&gt; document.getElementById(id).value.trim();
+      document.getElementById("preview").textContent = [
+        "Hello! I would like to place an order.",
+        "",
+        `Name: ${get("customer")}`,
+        `Item: ${get("item")}`,
+        `Quantity: ${get("quantity")}`,
+        `Total: Rs. ${getTotal()}`,
+        `Special instructions: ${get("note") || "None"}`
+      ].join("\n");
+    }
+    document.getElementById("orderForm").addEventListener("input", showPreview);
+    window.addEventListener("pageshow", showPreview);
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+  <h2>What each layer actually does</h2>
+
+  <h3>Document &amp; layout</h3>
+  <table>
+    <thead><tr><th>Piece</th><th>Role</th></tr></thead>
+    <tbody>
+      <tr><td><code>&lt;!DOCTYPE html&gt;</code>, <code>&lt;meta&gt;</code>, <code>&lt;title&gt;</code></td><td>Standards mode, UTF-8 text, mobile scaling, and tab label.</td></tr>
+      <tr><td><code>box-sizing: border-box</code> &amp; <code>max-width</code></td><td>Keeps padding inside widths and centers the card on desktop and mobile.</td></tr>
+      <tr><td><code>:hover</code> &amp; <code>@media</code></td><td>Gives button feedback and trims outer spacing on narrow screens.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Form controls</h3>
+  <table>
+    <thead><tr><th>Control</th><th>Purpose &amp; gotcha</th></tr></thead>
+    <tbody>
+      <tr><td><code>&lt;form id="orderForm"&gt;</code></td><td>Groups inputs so one <code>submit</code> handler can read them.</td></tr>
+      <tr><td><code>&lt;label for="..."&gt;</code></td><td>Links text to inputs for accessibility and tap targets; match IDs exactly.</td></tr>
+      <tr><td><code>&lt;select&gt;</code> &amp; <code>min</code>/<code>max</code></td><td>Constrains choices up front, though users can still edit the final WhatsApp text.</td></tr>
+      <tr><td><code>&lt;textarea&gt;</code></td><td>Captures notes; <code>placeholder</code> is only a hint and is never submitted.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>JavaScript logic</h3>
+  <table>
+    <thead><tr><th>Step</th><th>Why it matters</th></tr></thead>
+    <tbody>
+      <tr><td><code>preventDefault()</code></td><td>Stops a standard page reload so you can build the link first.</td></tr>
+      <tr><td><code>.trim()</code> &amp; <code>Number()</code></td><td>Strips accidental spaces and checks quantity numerically before validating.</td></tr>
+      <tr><td><code>encodeURIComponent()</code></td><td>Encodes the whole message once—cleaner than mixing raw strings and <code>%0A</code>.</td></tr>
+      <tr><td><code>window.open(..., "noopener,noreferrer")</code></td><td>Opens WhatsApp cleanly without leaking tab references.</td></tr>
+      <tr><td><code>data-price</code></td><td>Keeps each item’s price as a plain number the script can use in sums.</td></tr>
+      <tr><td><code>getTotal()</code></td><td>Multiplies the chosen item’s price by the quantity. The total goes on screen and into the message.</td></tr>
+      <tr><td><code>showPreview()</code></td><td>Runs on every change, so the total and message preview stay up to date.</td></tr>
+    </tbody>
+  </table>
+
+  <p class="note"><strong>Client-side limit:</strong> HTML <code>required</code> and JS checks only guard the browser. Anything critical—prices, stock, allergies—still needs human confirmation.</p>
+
+  <h2>Where it fails in real service</h2>
+  <ul>
+    <li><strong>Missed rush-hour chats:</strong> Counter staff juggling drinks and payments can bury a new thread. Dedicate one screen to incoming orders and state clearly that chat ≠ acceptance.</li>
+    <li><strong>Stale menus:</strong> A static page won't hide sold-out items, forcing back-and-forth substitutions.</li>
+    <li><strong>No queue or audit trail:</strong> Chats don't track prep stages, assign owners, or prevent duplicate tickets.</li>
+    <li><strong>Channel lock-in &amp; ambiguity:</strong> Not everyone uses WhatsApp, and rushed notes (especially allergies) need direct verification.</li>
+  </ul>
+
+  <h2>When to move on</h2>
+  <p>Upgrade to a real ordering stack or POS integration once you have multiple staff handling orders concurrently, frequent stock-outs, delivery dispatch, or need automated payment/receipt records. Until then, keep the button honest: simple intake paired with a disciplined reply habit.</p>
+
+  <footer>
+    Front-end demo only—no persistence, inventory sync, payment processing, or order guarantee.
+  </footer>
+</article>
+</main>
+<script>
+document.getElementById("copyBtn").addEventListener("click", function () {
+  const code = document.getElementById("code"), msg = document.getElementById("msg");
+  function fail() {
+    getSelection().selectAllChildren(code);
+    msg.textContent = "Code selected. Press and hold, or Ctrl+C, to copy.";
+  }
+  if (!navigator.clipboard) return fail();
+  navigator.clipboard.writeText(code.textContent).then(() => msg.textContent = "Copied!", fail);
+});
+</script>
+</body>
+</html>
