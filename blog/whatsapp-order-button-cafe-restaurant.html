@@ -1,53 +1,89 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Build a WhatsApp order button for a small cafe or restaurant with HTML, CSS, and JavaScript—plus its real operational limits.">
-  <title>WhatsApp Order Button for Cafes and Restaurants</title>
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; background: #f4f6f4; color: #252a26; font: 16px/1.75 Arial, sans-serif; }
-    main { width: min(880px, calc(100% - 32px)); margin: 32px auto; padding: clamp(22px, 5vw, 54px); background: #fff; border-radius: 14px; }
-    h1, h2, h3 { line-height: 1.3; }
-    h1 { font-size: clamp(2rem, 5vw, 3rem); margin-top: 0.2em; }
-    h2 { margin-top: 2.2em; }
-    p, li, td, th { color: #343b35; }
-    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.95rem; }
-    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e0e8e1; vertical-align: top; }
-    th { background: #f4f7f5; color: #1d2620; }
-    .intro { color: #626b64; font-size: 1.12rem; }
-    .note { padding: 15px 18px; background: #f0f6f1; border-left: 4px solid #168653; border-radius: 7px; }
-    pre { overflow-x: auto; padding: 20px; background: #17211b; color: #eaf4ed; border-radius: 9px; font: 13px/1.65 Consolas, monospace; }
-    code { font-family: Consolas, monospace; }
-    :not(pre) > code { background: #edf1ed; padding: 2px 5px; border-radius: 4px; }
-    footer { margin-top: 3em; padding-top: 1em; border-top: 1px solid #ddd; color: #626b64; font-size: 0.95rem; }
-    @media (max-width: 600px) { main { width: 100%; margin: 0; border-radius: 0; } pre { font-size: 12px; } }
-    .btn { display: inline-block; margin: 0 8px 8px 0; padding: 8px 16px; border: 0; border-radius: 7px; background: #168653; color: #fff; font: bold 14px Arial, sans-serif; text-decoration: none; cursor: pointer; }
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WhatsApp Order Button for a Small Cafe | Pukar Khatiwada</title>
+<meta content="A simple WhatsApp order form for a small cafe, with a total, a message preview and the code explained." name="description"/>
+<meta content="Pukar Khatiwada" name="author"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<meta content="#ffffff" name="theme-color"/>
+<link href="https://khatiwadapukar.com.np/blog/whatsapp-order-button-cafe-restaurant.html" rel="canonical"/>
+<link href="/sitemap.xml" rel="sitemap" type="application/xml"/>
+<meta content="article" property="og:type"/>
+<meta content="https://khatiwadapukar.com.np/blog/whatsapp-order-button-cafe-restaurant.html" property="og:url"/>
+<meta content="Pukar Khatiwada" property="og:site_name"/>
+<meta content="WhatsApp Order Button for a Small Cafe" property="og:title"/>
+<meta content="A simple WhatsApp order form for a small cafe, with a total, a message preview and the code explained." property="og:description"/>
+<meta content="https://khatiwadapukar.com.np/og-image.jpg" property="og:image"/>
+<meta content="Pukar Khatiwada, frontend developer" property="og:image:alt"/>
+<meta content="2026-12-31" property="article:published_time"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d1d1f'/%3E%3Ctext x='50%25' y='57%25' dominant-baseline='middle' text-anchor='middle' font-family='-apple-system,Helvetica,Arial,sans-serif' font-weight='600' font-size='26' fill='%230071e3'%3EPK%3C/text%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
+<link href="/style.css" rel="stylesheet"/>
+<!-- Google AdSense -->
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9624180882102287"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "WhatsApp Order Button for a Small Cafe", "description": "A simple WhatsApp order form for a small cafe, with a total, a message preview and the code explained.", "datePublished": "2026-12-31", "author": {"@type": "Person", "name": "Pukar Khatiwada"}, "mainEntityOfPage": "https://khatiwadapukar.com.np/blog/whatsapp-order-button-cafe-restaurant.html"}</script>
+<style>
+    .photo figcaption a{color:var(--accent)}
+    .article h2[id]{scroll-margin-top:5.5rem}
+    .article h3{font-size:1.15rem;margin:1.7rem 0 .5rem}
+    .article ul{margin:0 0 1.3rem 1.3rem;line-height:1.85}
+    .article li{margin-bottom:.3rem;color:var(--ink);opacity:.88}
+    .layout>*{min-width:0}
+    .table-wrap{overflow-x:auto;max-width:100%;margin:1.4rem 0}
+    .table-wrap table{width:100%;border-collapse:collapse;font-size:.95rem;min-width:420px}
+    .table-wrap th,.table-wrap td{padding:.7rem .9rem;text-align:left;border-bottom:1px solid var(--line)}
+    .table-wrap th{background:var(--paper-2);font-weight:600}
+    .closing{background:var(--paper-2);border-left:3px solid var(--accent);padding:1.2rem 1.4rem;border-radius:0 14px 14px 0;margin:2rem 0 1rem}
+    .toc ol,ol.toc{list-style:none;margin:0;padding:0;font-size:.9rem;line-height:1.9;color:var(--muted)}
+    .toc a{text-decoration:none;color:var(--muted)}.toc a:hover{color:var(--accent)}
+    .toc-inline{display:none;margin:0 0 1.6rem}
+    .toc-inline summary{cursor:pointer;font-weight:600}
+    @media(max-width:60em){.toc-inline{display:block}.side-box.toc{display:none}}
+    .article pre{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:1rem;overflow-x:auto;margin:0 0 1.3rem;font-size:.85rem;line-height:1.6}
   </style>
 </head>
 <body>
-<main>
-<p><a href="/blogs.html">&larr; All blog posts</a></p>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header>
+<nav aria-label="Main" id="mainNav">
+<a class="nav-logo" href="/">Pukar<span>.</span></a>
+<ul class="nav-links"><li><a href="/">Home</a></li><li><a href="/blogs.html" aria-current="page">Blog</a></li><li><a href="/mini-projects.html">Mini projects</a></li><li><a href="/about.html">About</a></li><li><a href="/contact.html">Contact</a></li></ul>
+<button aria-controls="mobileNav" aria-expanded="false" aria-label="Toggle menu" class="hamburger" id="ham"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-nav" id="mobileNav"><a href="/">Home</a><a href="/blogs.html">Blog</a><a href="/mini-projects.html">Mini projects</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div>
+</header>
+<main id="main-content">
+<div class="page-head" style="padding-bottom:1.5rem;border-bottom:none">
+<p class="crumbs"><a href="/">Home</a> / <a href="/blogs.html">Blog</a> / WhatsApp Order Button</p>
+</div>
+<div class="page-body" style="padding-top:0">
+<div class="layout">
+<article class="article">
+<p class="label">Web Development · Mini Project</p>
+<h1>WhatsApp Order Button for a Small Cafe</h1>
+<p class="post-meta">By Pukar Khatiwada · <time datetime="2026-12-31">December 31, 2026</time> · 4 min read</p>
+<details class="side-box toc-inline"><summary>In this article</summary><ol class="toc" style="margin-top:.8rem;line-height:1.9"><li><a href="#why-start-here">Why start here?</a></li><li><a href="#the-mechanics">The mechanics</a></li><li><a href="#complete-working-example">Complete working example</a></li><li><a href="#what-each-layer-actually-does">What each layer actually does</a></li><li><a href="#where-it-fails-in-real-service">Where it fails in real service</a></li><li><a href="#when-to-move-on">When to move on</a></li></ol></details>
+
 <article>
   <header>
     <p class="intro">Practical front-end guide</p>
-    <h1>How to Add a WhatsApp Order Button for a Small Cafe</h1>
-  <p class="intro">December 31, 2026 &middot; 4 min read</p>
     <p class="intro">A single-file HTML, CSS, and JavaScript form that pre-fills a WhatsApp order—and where it breaks down once volume grows.</p>
     <!-- Add a photo of your counter, menu, or ordering flow here. -->
   </header>
 
-  <h2>Why start here?</h2>
+  <h2 id="why-start-here">Why start here?</h2>
   <p>For low-volume cafes, bakeries, or home kitchens, spinning up a database, admin dashboard, and payment backend is often overkill. A WhatsApp click-to-chat button meets customers in an app they already have, with zero account setup.</p>
   <p>The catch is expectations: this pattern drafts a message, not a confirmed ticket. Before editing anything, swap <code>977XXXXXXXXXX</code> for your real international number (digits only—no <code>+</code>, spaces, or dashes) and update the sample menu.</p>
 
-  <h2>The mechanics</h2>
+  <h2 id="the-mechanics">The mechanics</h2>
   <p>WhatsApp pre-fills chats through <code>https://wa.me/&lt;digits&gt;?text=&lt;encoded-message&gt;</code>. Your script reads the form fields, encodes punctuation and line breaks safely, and opens that URL.</p>
 
-  <h2>Complete working example</h2>
+  <h2 id="complete-working-example">Complete working example</h2>
   <p>Save this as <code>index.html</code> and open it in a browser to test.</p>
-  <a class="btn" href="/mini-project/whatsapp-order-btn.html">Try it</a><button type="button" class="btn" id="copyBtn">Copy code</button><span id="msg" role="status"></span>
+  <a class="btn btn-primary" href="/mini-project/whatsapp-order-btn.html">Try it</a><button type="button" class="btn btn-ghost" id="copyBtn">Copy code</button><span id="msg" role="status"></span>
   <pre><code id="code">&lt;!DOCTYPE html&gt;
 &lt;html lang="en"&gt;
 &lt;head&gt;
@@ -150,20 +186,20 @@
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
 
-  <h2>What each layer actually does</h2>
+  <h2 id="what-each-layer-actually-does">What each layer actually does</h2>
 
   <h3>Document &amp; layout</h3>
-  <table>
+  <div class="table-wrap"><table>
     <thead><tr><th>Piece</th><th>Role</th></tr></thead>
     <tbody>
       <tr><td><code>&lt;!DOCTYPE html&gt;</code>, <code>&lt;meta&gt;</code>, <code>&lt;title&gt;</code></td><td>Standards mode, UTF-8 text, mobile scaling, and tab label.</td></tr>
       <tr><td><code>box-sizing: border-box</code> &amp; <code>max-width</code></td><td>Keeps padding inside widths and centers the card on desktop and mobile.</td></tr>
       <tr><td><code>:hover</code> &amp; <code>@media</code></td><td>Gives button feedback and trims outer spacing on narrow screens.</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>Form controls</h3>
-  <table>
+  <div class="table-wrap"><table>
     <thead><tr><th>Control</th><th>Purpose &amp; gotcha</th></tr></thead>
     <tbody>
       <tr><td><code>&lt;form id="orderForm"&gt;</code></td><td>Groups inputs so one <code>submit</code> handler can read them.</td></tr>
@@ -171,10 +207,10 @@
       <tr><td><code>&lt;select&gt;</code> &amp; <code>min</code>/<code>max</code></td><td>Constrains choices up front, though users can still edit the final WhatsApp text.</td></tr>
       <tr><td><code>&lt;textarea&gt;</code></td><td>Captures notes; <code>placeholder</code> is only a hint and is never submitted.</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>JavaScript logic</h3>
-  <table>
+  <div class="table-wrap"><table>
     <thead><tr><th>Step</th><th>Why it matters</th></tr></thead>
     <tbody>
       <tr><td><code>preventDefault()</code></td><td>Stops a standard page reload so you can build the link first.</td></tr>
@@ -185,11 +221,11 @@
       <tr><td><code>getTotal()</code></td><td>Multiplies the chosen item’s price by the quantity. The total goes on screen and into the message.</td></tr>
       <tr><td><code>showPreview()</code></td><td>Runs on every change, so the total and message preview stay up to date.</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <p class="note"><strong>Client-side limit:</strong> HTML <code>required</code> and JS checks only guard the browser. Anything critical—prices, stock, allergies—still needs human confirmation.</p>
 
-  <h2>Where it fails in real service</h2>
+  <h2 id="where-it-fails-in-real-service">Where it fails in real service</h2>
   <ul>
     <li><strong>Missed rush-hour chats:</strong> Counter staff juggling drinks and payments can bury a new thread. Dedicate one screen to incoming orders and state clearly that chat ≠ acceptance.</li>
     <li><strong>Stale menus:</strong> A static page won't hide sold-out items, forcing back-and-forth substitutions.</li>
@@ -197,14 +233,51 @@
     <li><strong>Channel lock-in &amp; ambiguity:</strong> Not everyone uses WhatsApp, and rushed notes (especially allergies) need direct verification.</li>
   </ul>
 
-  <h2>When to move on</h2>
+  <h2 id="when-to-move-on">When to move on</h2>
   <p>Upgrade to a real ordering stack or POS integration once you have multiple staff handling orders concurrently, frequent stock-outs, delivery dispatch, or need automated payment/receipt records. Until then, keep the button honest: simple intake paired with a disciplined reply habit.</p>
 
   <footer>
     Front-end demo only—no persistence, inventory sync, payment processing, or order guarantee.
   </footer>
 </article>
+
+</article>
+<aside aria-label="Sidebar" class="sidebar">
+<div class="side-box toc"><h3>In this article</h3><ol><li><a href="#why-start-here">Why start here?</a></li><li><a href="#the-mechanics">The mechanics</a></li><li><a href="#complete-working-example">Complete working example</a></li><li><a href="#what-each-layer-actually-does">What each layer actually does</a></li><li><a href="#where-it-fails-in-real-service">Where it fails in real service</a></li><li><a href="#when-to-move-on">When to move on</a></li></ol></div>
+<div class="side-box"><h3>About the author</h3><p>I'm Pukar, a frontend developer from Ilam, Nepal. I write about building websites, and sometimes about where I've been. <a href="/about.html" style="color:var(--accent)">Read more</a></p></div>
+<!-- AD SLOT: Article sidebar (sticky 300x600 or responsive)
+         Nothing is shown here yet. Create an ad unit in AdSense, then paste this block here with its slot number:
+         <aside class="ad-slot tall" aria-label="Advertisement">
+           <ins class="adsbygoogle" style="display:block"
+                data-ad-client="ca-pub-9624180882102287"
+                data-ad-slot="1234567890"
+                data-ad-format="auto" data-full-width-responsive="true"></ins>
+           <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+         </aside>
+    -->
+</aside>
+</div>
+</div>
 </main>
+<button aria-label="Back to top" class="to-top" id="toTop"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><line x1="12" x2="12" y1="19" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg></button>
+<div aria-label="Cookie notice" class="cookie" id="cookie" role="dialog">
+<p>This site uses cookies, including from Google, to show ads and understand traffic. Read the <a href="/privacy-policy.html">privacy policy</a> for details.</p>
+<button id="cookieBtn" type="button">Got it</button>
+</div>
+<footer>
+<div class="footer-grid">
+<div>
+<div class="footer-brand">Pukar Khatiwada</div>
+<p class="footer-about">Frontend developer in Ilam, Nepal. I build websites by hand and write about the things I learn along the way.</p>
+</div>
+<ul class="footer-links">
+<li><a href="/">Home</a></li><li><a href="/about.html">About</a></li><li><a href="/blogs.html">Blog</a></li>
+<li><a href="/contact.html">Contact</a></li><li><a href="/privacy-policy.html">Privacy Policy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="/disclaimer.html">Disclaimer</a></li>
+</ul>
+</div>
+<p class="footer-copy">© <span id="yr">2026</span> Pukar Khatiwada · Ilam, Nepal · khatiwadapukar.com.np</p>
+</footer>
+<script defer="" src="/main.js"></script>
 <script>
 document.getElementById("copyBtn").addEventListener("click", function () {
   const code = document.getElementById("code"), msg = document.getElementById("msg");
